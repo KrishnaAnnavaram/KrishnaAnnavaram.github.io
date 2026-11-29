@@ -58,7 +58,7 @@ export function ModelBoundaryChart({ projects }: { projects: Project[] }) {
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[32rem] text-left tabular-nums">
             <thead>
-              <tr className="border-b border-rule text-xs uppercase tracking-[0.05em] text-ink-muted">
+              <tr className="border-b border-rule text-xs text-ink-muted">
                 <th scope="col" className="py-2 pr-4 font-medium">System</th>
                 {STAGE_CATEGORIES.map((c) => (
                   <th key={c.id} scope="col" className="py-2 pr-4 font-medium">{c.label}</th>

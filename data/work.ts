@@ -36,7 +36,7 @@ export interface CaseStudy {
  * below appears in that document; nothing here is estimated, extrapolated or
  * rounded up.
  *
- * The repository-backed systems built at Virtusa live in `data/projects.ts`
+ * The repository-backed systems built at JPMC live in `data/projects.ts`
  * instead, because those can be read as code and are documented against the
  * code rather than against the résumé.
  */

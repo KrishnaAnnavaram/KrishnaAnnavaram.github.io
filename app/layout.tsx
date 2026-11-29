@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -9,15 +9,17 @@ import { buildPaletteIndex } from '@/lib/palette'
 import { profile, PHOTO_ROTATION_MS } from '@/data/profile'
 
 /**
- * Inter for every word a person reads: it was drawn for screens, has a tall
- * x-height and open apertures, and stays legible at 12px. One family for body
- * and headings keeps the page calm. JetBrains Mono is kept for identifiers
- * only, repository names, file paths, commit hashes, never for prose.
+ * Bricolage Grotesque for every word a person reads. One variable family: the
+ * optical-size axis keeps body text open and lets the display sizes tighten,
+ * and the width axis condenses the name in the hero. It has more character
+ * than a neutral grotesque without turning into a costume. JetBrains Mono is
+ * kept for identifiers only, repository names, file paths, commit hashes.
  */
-const inter = Inter({
+const display = Bricolage_Grotesque({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-display',
   display: 'swap',
+  axes: ['opsz', 'wdth'],
 })
 
 const mono = JetBrains_Mono({
@@ -27,7 +29,7 @@ const mono = JetBrains_Mono({
 })
 
 const description =
-  'Generative AI Engineer building evidence-first agentic harnesses for legacy modernisation and security remediation: MARS, BootShift, Statute. Currently at Virtusa.'
+  'Generative AI Engineer building evidence-first agentic harnesses for legacy modernisation and security remediation: MARS, BootShift, Statute. Currently at JPMC.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -82,8 +84,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f9fafc' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b0d12' },
+    { media: '(prefers-color-scheme: light)', color: '#f4f6fa' },
+    { media: '(prefers-color-scheme: dark)', color: '#0e1424' },
   ],
 }
 
@@ -109,7 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${mono.variable}`}
+      className={`${display.variable} ${mono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />

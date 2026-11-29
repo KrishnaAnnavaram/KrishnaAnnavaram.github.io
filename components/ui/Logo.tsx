@@ -23,8 +23,8 @@ export function Logo({ size = 32, className }: { size?: number; className?: stri
     >
       <defs>
         <linearGradient id={`ka-${id}`} x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#14b8a6" />
-          <stop offset="1" stopColor="#0e5f73" />
+          <stop offset="0" stopColor="#c0283f" />
+          <stop offset="1" stopColor="#1b2a4a" />
         </linearGradient>
       </defs>
       <rect width="32" height="32" rx="9" fill={`url(#ka-${id})`} />

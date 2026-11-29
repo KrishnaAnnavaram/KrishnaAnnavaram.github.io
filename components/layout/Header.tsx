@@ -73,10 +73,16 @@ export function Header({ paletteItems }: { paletteItems: PaletteItem[] }) {
     return () => document.removeEventListener('keydown', onKey)
   }, [menuOpen])
 
+  /* On the home page the hero is a night photograph that slides up under the
+     bar. Until the reader scrolls, the bar borrows the hero's night palette so
+     its text stays light on the photo, whatever theme is set. */
+  const overHero = pathname === '/' && !scrolled && !menuOpen
+
   return (
     <header
       className={cn(
         'sticky top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300',
+        overHero && 'night',
         scrolled
           ? 'border-b border-rule bg-paper/85 backdrop-blur-md'
           : 'border-b border-transparent bg-transparent'

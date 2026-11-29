@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const channels = [
   { label: 'Email', value: profile.socials.email, href: `mailto:${profile.socials.email}` },
-  { label: 'LinkedIn', value: '/in/krishna-annavaram', href: profile.socials.linkedin },
+  { label: 'LinkedIn', value: '/in/annavaramkrishna', href: profile.socials.linkedin },
   { label: 'GitHub', value: '@KrishnaAnnavaram', href: profile.socials.github },
   { label: 'Résumé', value: 'PDF, one page', href: profile.resumeUrl },
 ]

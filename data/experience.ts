@@ -35,49 +35,60 @@ export interface Role {
  */
 export const experience: Role[] = [
   {
-    id: 'virtusa',
-    company: 'Virtusa',
+    id: 'jpmc',
+    company: 'JPMC Corporation',
     title: 'Generative AI Engineer',
     employment: 'Full-time',
     start: '2026-06',
     end: null,
     location: 'United States',
     summary:
-      'Building reusable AI-assisted engineering harnesses on Google Cloud for legacy reverse engineering, quantitative risk, code-complexity assessment, Spring Boot migration and vulnerability remediation. Each follows the same pattern: deterministic analysis, governed AI reasoning, full traceability and human approval gates.',
+      'Led the build and AWS deployment of a GenAI fraud-detection platform, and am building AI-assisted legacy-modernisation, market-risk and security-remediation harnesses. Business rules stay deterministic outside the model, and every AI-assisted decision is recorded so it can be replayed.',
     highlights: [
       {
-        text: 'Engineered Statute, an 8-stage PL/SQL reverse-engineering harness turning legacy Oracle code into traceable business requirements, BRDs, ERDs and gap registers',
-        metric: '41 requirements over a 353-node / 769-relationship knowledge graph, validated by 414 assertions across 8 suites',
+        text: 'Built and deployed a GenAI fraud-detection platform on AWS, leading the team end to end, without missing genuine DDoS or card-testing attacks',
+        metric: '~87% fewer false-positive fraud alerts',
       },
       {
-        text: 'Designed Smart Quant, a 3-agent reasoning and bounded-negotiation platform that validates methodology, required inputs and available capability before running any market-risk analytics',
-        metric: '267K+ market observations across 56 governed capabilities',
+        text: 'Validated detection rules, LLM outputs and integrations on live production traffic in pre-production before every release, for a stable production launch',
       },
       {
-        text: 'Cut the path for an incomplete request, one that cannot be answered as asked, by putting deterministic preflight completeness checks ahead of retrieval and computation',
-        metric: 'That path went from 5 agent handoffs, 4 vector searches and 4 model calls down to 2 handoffs, 0 searches and 1 model call. A fully negotiated request still costs 6–13 model calls',
+        text: 'Architected a 3-stage funnel that filters Elasticsearch alarms through a 4-gate ML validation layer before LLM review',
+        metric: '~38% higher detection precision',
       },
       {
-        text: 'Built an adaptive legacy code complexity harness covering cyclomatic, cognitive, coupling, dependency, architecture, database, runtime, testability and maintainability dimensions',
-        metric: '20 language-agnostic analyzers, enabling source-to-target migration risk and effort comparison',
+        text: 'Deployed Claude agents on Amazon Bedrock AgentCore that group related alerts into incidents and write evidence-cited briefs through read-only MCP tools',
+        metric: '~40% less analyst triage time',
       },
       {
-        text: 'Orchestrated Bootshift, a 20-stage Spring Boot modernisation harness spanning repository discovery, dependency and application graphs, OpenRewrite transformation, compiler-guided repair, and runtime and differential validation',
-        metric: '31 enforced safety controls; 191 test methods across 21 test classes',
+        text: 'Kept business rules deterministic outside the LLM, enforced Bedrock Guardrails and stored replayable decision records',
+        metric: '100% of AI-assisted decisions traceable',
       },
       {
-        text: 'Extended a 7-agent, 9-stage CWE vulnerability detection and adaptive auto-remediation harness with root-cause analysis, blast-radius assessment, controlled patching and red-team plus regression validation',
-        metric: 'Derives fixes from five analogous security cases where no vetted patch exists',
+        text: 'Guided a 3-engineer team through Jira sprints and Jenkins/Spinnaker CI/CD to AWS ECS with a 90% test-coverage gate',
+        metric: '~36% shorter release cycles',
       },
       {
-        text: 'Led POC delivery end to end: architecture, cross-project CI/CD, automated quality gates, technical review, Google Cloud releases and stakeholder demos',
+        text: 'Building STATUTE, an 8-stage PL/SQL reverse-engineering harness that converts legacy Oracle code into traceable business requirements and BRDs',
+        metric: '41 requirements over a 353-node knowledge graph, validated by 414 automated checks',
+      },
+      {
+        text: 'Building Smart Quant, a 3-agent market-risk reasoning platform that runs deterministic preflight checks before any retrieval or model call',
+        metric: '267K+ observations; incomplete requests cut from 5 handoffs and 4 model calls to 2 handoffs and 1 call',
+      },
+      {
+        text: 'Building BootShift, a 20-stage Spring Boot modernisation harness using OpenRewrite and compiler-guided repair, with a 20-analyzer legacy-complexity assessor',
+        metric: '31 enforced safety controls and 190 automated tests',
+      },
+      {
+        text: 'Extending a 7-agent CWE vulnerability detection and auto-remediation harness with root-cause and blast-radius analysis, deriving fixes from analogous security cases when no vetted patch exists',
       },
     ],
-    stack: ['Python', 'Java', 'Claude', 'LangGraph', 'MCP', 'A2A', 'ANTLR4', 'sqlglot', 'OpenRewrite', 'Neo4j', 'Qdrant', 'Google Cloud'],
+    stack: ['Python', 'Java', 'AWS', 'Amazon Bedrock AgentCore', 'Bedrock Guardrails', 'Claude', 'MCP', 'Elasticsearch', 'AWS ECS', 'Jenkins', 'Spinnaker', 'OpenRewrite', 'Neo4j'],
   },
   {
     id: 'ideate-technologies',
-    company: 'Ideate Technologies',
+    company: 'Ideate Technologies LLC',
     title: 'Generative AI Engineer',
     employment: 'Full-time',
     start: '2026-03',
@@ -108,37 +119,36 @@ export const experience: Role[] = [
   {
     id: 'unt-gta',
     company: 'University of North Texas',
-    title: 'Graduate Teaching Assistant',
+    title: 'Graduate Teaching Assistant: Generative AI',
     employment: 'Academic',
     start: '2024-08',
     end: '2025-05',
     location: 'Denton, TX',
     summary:
-      'Supported graduate Data Science coursework and built an AI research-assistance system for students, while mentoring project teams through end-to-end ML delivery.',
+      'Built and ran an AI research assistant for graduate-program students and faculty, replacing manual literature search.',
     highlights: [
       {
-        text: 'Designed and deployed an AI research assistant integrating course materials with UNT Library academic databases',
-        metric: '~40–45% less repetitive faculty and TA guidance effort across the semester',
-      },
-      {
-        text: 'Implemented the retrieval pipeline on FAISS, PostgreSQL and Redis for grounded, multi-turn research queries',
-        metric: '~88–92% retrieval relevance with stable session continuity in real academic use',
+        text: 'Built and deployed an AI research assistant on FAISS, PostgreSQL and Redis across thousands of student and faculty graduate-program queries, replacing manual literature search',
+        metric: '88–92% retrieval relevance',
       },
       {
         text: 'Developed a full-stack RAG pipeline on Azure with LangGraph, sentence-transformer embeddings and hybrid dense-sparse retrieval across 10,000+ academic documents',
         metric: 'Sub-second responses under concurrent multi-user load',
       },
       {
-        text: 'Improved vector retrieval performance by tuning FAISS index parameters and adding a Redis caching layer',
-        metric: '35% faster retrieval, holding latency through peak academic demand',
+        text: 'Designed a context-aware LLM layer with dynamic prompt engineering and real-time context injection, cutting manual faculty intervention through student self-service',
+        metric: '40–45% faster repeated-query resolution',
       },
-      { text: 'Mentored graduate project teams from problem framing through evaluation and written reporting' },
+      {
+        text: 'Improved vector retrieval performance by tuning FAISS index parameters and adding a Redis caching layer that held low latency during peak academic demand',
+        metric: '35% better vector retrieval performance',
+      },
     ],
     stack: ['Python', 'FAISS', 'PostgreSQL', 'Redis', 'LangGraph', 'Sentence Transformers', 'Azure', 'RAG'],
   },
   {
     id: 'cognizant',
-    company: 'Cognizant',
+    company: 'Cognizant Technology Solutions',
     title: 'Programmer Analyst: Machine Learning',
     employment: 'Full-time',
     start: '2021-08',
@@ -168,7 +178,7 @@ export const experience: Role[] = [
   },
   {
     id: 'lemoius',
-    company: 'Lemoius',
+    company: 'Lemoius Pvt. Ltd.',
     title: 'Machine Learning Engineer',
     employment: 'Full-time',
     start: '2020-05',

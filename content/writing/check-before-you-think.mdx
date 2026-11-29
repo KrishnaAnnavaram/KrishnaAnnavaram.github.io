@@ -1,0 +1,60 @@
+---
+title: "Check before you think: a free gate in front of every agent"
+date: "2026-11-28"
+tags: [Agentic AI, Multi-agent, MCP, Cost, Latency]
+readTime: 4
+excerpt: "The cheapest model call is the one you never make. A sub-millisecond preflight check cut the path for an unanswerable request from 5 agent handoffs and 4 model calls to 2 handoffs and 1 call."
+featured: false
+---
+
+# Check before you think: a free gate in front of every agent
+
+Multi-agent systems have an expensive failure mode that rarely shows up in a demo. The question cannot be answered as asked, and the system tries anyway.
+
+Smart Quant is a 3-agent market-risk reasoning platform over 267K+ market observations. An orchestrator classifies the question, a domain expert works out what data would answer it, and a tool agent owns data access. Given a complete question, that is the right amount of machinery. Given an incomplete one ("what's the VaR?" with no portfolio, horizon or confidence level), all of it runs and produces nothing useful.
+
+## What an incomplete request used to cost
+
+Before the change, an incomplete request walked the whole pipeline:
+
+- **5 agent handoffs**
+- **4 vector searches**
+- **4 model calls**
+
+The result was a clarifying question the system could have asked at the start.
+
+## The fix: a deterministic preflight gate
+
+In front of everything sits a gate that uses no model at all. Regular expressions and a domain lexicon decide, in under a millisecond, whether the question is complete enough to be worth reasoning about. No model call, no vector search. If required inputs are missing, the system says so immediately.
+
+After the change, the same incomplete request costs:
+
+- **2 agent handoffs**
+- **0 vector searches**
+- **1 model call**
+
+A fully negotiated request still costs 6 to 13 model calls, and it should: that is where the reasoning earns its keep. The gate only removes the calls that could never have produced an answer.
+
+## Why a rule, not a model
+
+It is tempting to make the gatekeeper a small, fast model. A rule is better here, for the same reasons rules are better anywhere a decision has to be defended:
+
+- **It is free.** It adds no tokens and no measurable latency.
+- **It is predictable.** The same question gets the same verdict on every run.
+- **It fails in the open.** If the lexicon misses a phrasing, that shows up as a visible false refusal you can fix with one line, not a silent drift in a model's judgement.
+
+## The rest of the system follows the same idea
+
+The gate is one instance of a broader rule in the design: spend model reasoning only where it is needed.
+
+- **Fewer, sharper tools.** 56 underlying MCP tools are narrowed to 34 advertised capabilities, because a planner choosing under uncertainty gets worse with every near-duplicate option.
+- **Bounded negotiation.** The domain expert and the tool agent agree the data requirement in at most five rounds, stop early if two rounds change nothing, and are allowed to conclude with a refusal.
+- **No model where the answer must be exact.** The risk engine holds no model, no credential and no network access, so the same inputs produce the same number every time.
+
+## The general lesson
+
+Before asking a model to think, ask code whether thinking can possibly help. Most systems have a large class of requests that a few lines of deterministic checking can answer, reject or redirect. Every one of them is latency and cost you never pay, and one less place where a model can be confidently wrong.
+
+---
+
+*The system is written up in full as a [case study](/projects/smcp-gateway/).*

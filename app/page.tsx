@@ -1,10 +1,8 @@
 import { Hero } from '@/components/home/Hero'
-import { TrustStrip } from '@/components/home/TrustStrip'
-import { SystemsBento } from '@/components/home/SystemsBento'
-import { ImpactAtWork } from '@/components/home/ImpactAtWork'
-import { RunHistory } from '@/components/home/RunHistory'
-import { EarlierWork } from '@/components/home/EarlierWork'
-import { Approach } from '@/components/home/Approach'
+import { SystemsIndex } from '@/components/home/SystemsIndex'
+import { WorkTimeline } from '@/components/home/WorkTimeline'
+import { AboutChapters } from '@/components/home/AboutChapters'
+import { LatestWriting } from '@/components/home/LatestWriting'
 import { ContactCTA } from '@/components/home/ContactCTA'
 import { profile } from '@/data/profile'
 import { experience } from '@/data/experience'
@@ -82,14 +80,10 @@ export default function HomePage() {
     <>
       <JsonLd />
       <Hero />
-      <TrustStrip />
-      <SystemsBento />
-
-      <ImpactAtWork />
-
-      <RunHistory />
-      <EarlierWork />
-      <Approach />
+      <SystemsIndex />
+      <WorkTimeline />
+      <LatestWriting />
+      <AboutChapters />
       <ContactCTA />
     </>
   )

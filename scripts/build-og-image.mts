@@ -1,8 +1,8 @@
-/**
+﻿/**
  * Renders the Open Graph card to `public/og.png` at build time.
  *
  * Next's `opengraph-image.tsx` file convention would be the idiomatic way to do
- * this, and it does produce a correct PNG — but it emits it at a route with no
+ * this, and it does produce a correct PNG â€” but it emits it at a route with no
  * file extension, and GitHub Pages serves extensionless files as
  * `application/octet-stream`, which link-preview crawlers reject. The file
  * convention also takes precedence over explicit `openGraph.images` metadata,
@@ -25,12 +25,12 @@ const OUT = resolve(__dirname, '../public/og.png')
 
 /* Tokens duplicated from globals.css (dark theme) as resolved sRGB, because
    satori does not evaluate CSS custom properties or oklch(). Keep in step. */
-const PAPER = '#0b0d12'
-const INK = '#f2f4f7'
+const PAPER = '#0e1424'
+const INK = '#f6f3ec'
 const INK_SOFT = '#c4cad3'
 const INK_MUTED = '#a2aab6'
-const RULE = '#262d38'
-const ACCENT = '#43d8c8'
+const RULE = '#26314d'
+const ACCENT = '#f08a92'
 
 /* The studio portrait, inlined: satori cannot fetch a relative path. JPEG
    rather than WebP because satori does not decode WebP. */
@@ -113,7 +113,7 @@ const card = {
                     type: 'div',
                     props: {
                       style: { fontSize: 32, lineHeight: 1.3, color: INK_SOFT, maxWidth: 640 },
-                      children: 'Agentic systems that show their work — MARS, BootShift, Statute.',
+                      children: 'Agentic systems that show their work â€” MARS, BootShift, Statute.',
                     },
                   },
                 ],
@@ -160,4 +160,4 @@ const buffer = Buffer.from(await response.arrayBuffer())
 await mkdir(dirname(OUT), { recursive: true })
 await writeFile(OUT, buffer)
 
-console.log(`✓ og card — ${(buffer.length / 1024).toFixed(1)} kB → public/og.png`)
+console.log(`âœ“ og card â€” ${(buffer.length / 1024).toFixed(1)} kB â†’ public/og.png`)

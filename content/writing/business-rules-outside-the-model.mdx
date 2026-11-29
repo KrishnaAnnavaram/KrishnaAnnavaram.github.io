@@ -1,0 +1,54 @@
+---
+title: "Keep the business rules out of the model"
+date: "2026-11-29"
+tags: [Agentic AI, Fraud Detection, LLMs, Production, Governance]
+readTime: 5
+excerpt: "On a GenAI fraud-detection platform, the model never decided what counted as fraud. That one choice is why false-positive alerts fell by about 87% and every AI-assisted decision can be replayed."
+featured: true
+---
+
+# Keep the business rules out of the model
+
+The most useful decision on the GenAI fraud-detection platform I led was a decision about what the language model would *not* do. It never decided what counts as fraud.
+
+That sounds like a limitation. It turned out to be the reason the system could ship.
+
+## The problem with asking a model to judge
+
+Fraud and abuse alerting has a noise problem. A detection stack produces far more alarms than analysts can read, and most of them are false positives. The obvious GenAI move is to put a model in front of the queue and ask it which alerts are real.
+
+That works in a demo and fails in a review. When a model makes the call, nobody can say afterwards *why* a given alert was dismissed. A rule change becomes a prompt change, and a prompt change can shift behaviour in places no one tested. In a domain where a missed attack is the expensive outcome, "the model thought so" is not an answer anyone can sign off on.
+
+## Rules first, models second
+
+So the platform was built as a funnel, with the deterministic parts first:
+
+1. **Rules and detections stay code.** What counts as suspicious is defined in deterministic logic that can be read, versioned and tested like any other code.
+2. **A validation layer narrows the queue before any model sees it.** Elasticsearch alarms pass through a 3-stage funnel with a 4-gate ML validation layer, so the model only reviews what has already survived the cheap, explainable checks.
+3. **The model does the work models are good at.** Claude agents on Amazon Bedrock AgentCore group related alerts into incidents and write evidence-cited briefs for analysts. They reach data through read-only MCP tools. They can read and summarise; they cannot change anything.
+4. **Guardrails and records around every call.** Bedrock Guardrails constrain what the model can produce, and every AI-assisted decision is stored as a replayable record.
+
+The model's job is to save an analyst's time, not to replace the analyst's judgement.
+
+## What that bought
+
+- About **87% fewer false-positive fraud alerts**, without missing genuine DDoS or card-testing attacks.
+- About **38% higher detection precision** from the funnel.
+- About **40% less analyst triage time**, because incidents arrive grouped and briefed rather than as raw alarms.
+- **100% of AI-assisted decisions traceable**: any outcome can be replayed and attributed to a rule, a gate or a model step.
+
+The last number matters most. Precision and triage time made the system worth having. Traceability made it possible to approve.
+
+## Shipping it
+
+None of this helps if a release breaks production. Before every release we validated detection rules, model outputs and integrations against live production traffic in pre-production, and the pipeline ran through Jenkins and Spinnaker to AWS ECS behind a 90% test-coverage gate. Release cycles still came out about 36% shorter, because a team that trusts its gates ships more often, not less.
+
+## The general lesson
+
+When a decision has to be defended later, keep it in code you can read. Let the model sit next to that code: summarising, grouping, explaining. Then the system can be audited one stage at a time. If something goes wrong, you can say which stage did it, rather than blaming the AI as a whole.
+
+It is the same pattern behind everything else I build: deterministic analysis first, governed model reasoning second, a full trace throughout, and a person who approves before anything ships.
+
+---
+
+*Building something similar? [Reach out](/contact). I read every message.*

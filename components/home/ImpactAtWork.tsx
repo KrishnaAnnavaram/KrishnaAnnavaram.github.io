@@ -48,7 +48,7 @@ function ImpactCard({ study, lead = false }: { study: CaseStudy; lead?: boolean 
 
   return (
     <article className={cn('spotlight plate group flex h-full flex-col p-5 sm:p-6', lead && 'lg:p-8')}>
-      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium uppercase tracking-[0.05em] text-ink-muted">
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-ink-muted">
         <span className="text-accent">{study.context}</span>
         <span>{study.year.replace('–', ' to ')}</span>
         <span>{study.discipline}</span>

@@ -72,7 +72,7 @@ function SystemTile({ project: p, lead, wide }: { project: ProjectWithRepo; lead
       )}
     >
       <div className={cn('min-w-0', wide && 'lg:flex-1')}>
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium uppercase tracking-[0.05em] text-ink-muted">
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-ink-muted">
           <span className="text-accent">{p.github?.primaryLanguage ?? p.stack[0]}</span>
           <span>{p.year}</span>
           {p.domains.slice(0, lead ? 3 : 2).map((d) => (
@@ -132,7 +132,7 @@ function SystemTile({ project: p, lead, wide }: { project: ProjectWithRepo; lead
             <Github size={14} aria-hidden />
           </a>
         ) : (
-          <span className="text-xs font-medium uppercase tracking-[0.05em] text-ink-faint">Private repository</span>
+          <span className="text-xs font-medium text-ink-faint">Private repository</span>
         )}
       </div>
     </article>

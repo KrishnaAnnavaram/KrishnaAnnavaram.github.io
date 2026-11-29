@@ -20,10 +20,10 @@
 
 @theme {
   /* ── Families (bound in app/layout.tsx via next/font) ─────────────────── */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: var(--font-display), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   /* `font-serif` is an alias kept so older components inherit the text face
      without each being edited. There is no serif on the site. */
-  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-jb), ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* ── Type scale — viewport-interpolated ───────────────────────────────── */
@@ -59,21 +59,23 @@
      Every foreground clears 4.5:1 against paper, surface and sunken in both
      themes — `node scripts/check-contrast.mjs` computes the real ratios from
      these oklch values and fails CI otherwise. Keep the two in step. */
-  --color-paper: oklch(0.985 0.003 255);
-  --color-surface: oklch(1 0 0);
-  --color-sunken: oklch(0.962 0.005 255);
-  --color-ink: oklch(0.19 0.015 255);
-  --color-ink-soft: oklch(0.33 0.016 255);
-  --color-ink-muted: oklch(0.41 0.015 255);
-  --color-ink-faint: oklch(0.48 0.014 255);
-  --color-rule: oklch(0.885 0.008 255);
-  --color-rule-strong: oklch(0.77 0.012 255);
+  --color-paper: oklch(0.975 0.005 250);
+  --color-surface: oklch(0.995 0.002 250);
+  --color-sunken: oklch(0.945 0.009 255);
+  --color-ink: oklch(0.23 0.055 262);
+  --color-ink-soft: oklch(0.35 0.045 262);
+  --color-ink-muted: oklch(0.44 0.035 262);
+  --color-ink-faint: oklch(0.5 0.03 262);
+  --color-rule: oklch(0.885 0.012 258);
+  --color-rule-strong: oklch(0.76 0.018 260);
 
   /* Signal — teal. Distinct from the blue/violet the AI field defaults to,
      and from the deterministic blue below it. */
-  --color-accent: oklch(0.5 0.1 185);
-  --color-accent-hover: oklch(0.43 0.09 185);
-  --color-accent-wash: oklch(0.955 0.025 185);
+  --color-accent: oklch(0.47 0.17 22);
+  --color-accent-hover: oklch(0.4 0.15 22);
+  --color-accent-wash: oklch(0.95 0.025 22);
+  /* Sodium streetlight. Decorative light only, never text. */
+  --color-amber: oklch(0.8 0.14 72);
 
   --color-verify: oklch(0.5 0.14 255);
   --color-verify-wash: oklch(0.955 0.02 255);
@@ -113,18 +115,18 @@
 @layer base {
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme='light']) {
-      --color-paper: oklch(0.145 0.008 255);
-      --color-surface: oklch(0.182 0.011 255);
-      --color-sunken: oklch(0.118 0.007 255);
-      --color-ink: oklch(0.965 0.004 255);
-      --color-ink-soft: oklch(0.87 0.008 255);
-      --color-ink-muted: oklch(0.78 0.01 255);
-      --color-ink-faint: oklch(0.7 0.011 255);
-      --color-rule: oklch(0.285 0.013 255);
-      --color-rule-strong: oklch(0.39 0.016 255);
-      --color-accent: oklch(0.83 0.13 182);
-      --color-accent-hover: oklch(0.89 0.11 182);
-      --color-accent-wash: oklch(0.25 0.04 185);
+      --color-paper: oklch(0.175 0.035 264);
+      --color-surface: oklch(0.215 0.04 264);
+      --color-sunken: oklch(0.15 0.03 264);
+      --color-ink: oklch(0.97 0.008 85);
+      --color-ink-soft: oklch(0.88 0.012 85);
+      --color-ink-muted: oklch(0.8 0.015 260);
+      --color-ink-faint: oklch(0.74 0.02 260);
+      --color-rule: oklch(0.3 0.035 264);
+      --color-rule-strong: oklch(0.42 0.04 264);
+      --color-accent: oklch(0.75 0.14 18);
+      --color-accent-hover: oklch(0.82 0.11 18);
+      --color-accent-wash: oklch(0.27 0.06 18);
       --color-verify: oklch(0.77 0.11 250);
       --color-verify-wash: oklch(0.24 0.04 255);
       --color-model: oklch(0.83 0.13 75);
@@ -139,18 +141,18 @@
   }
 
   :root[data-theme='dark'] {
-    --color-paper: oklch(0.145 0.008 255);
-    --color-surface: oklch(0.182 0.011 255);
-    --color-sunken: oklch(0.118 0.007 255);
-    --color-ink: oklch(0.965 0.004 255);
-    --color-ink-soft: oklch(0.87 0.008 255);
-    --color-ink-muted: oklch(0.78 0.01 255);
-    --color-ink-faint: oklch(0.7 0.011 255);
-    --color-rule: oklch(0.285 0.013 255);
-    --color-rule-strong: oklch(0.39 0.016 255);
-    --color-accent: oklch(0.83 0.13 182);
-    --color-accent-hover: oklch(0.89 0.11 182);
-    --color-accent-wash: oklch(0.25 0.04 185);
+    --color-paper: oklch(0.175 0.035 264);
+    --color-surface: oklch(0.215 0.04 264);
+    --color-sunken: oklch(0.15 0.03 264);
+    --color-ink: oklch(0.97 0.008 85);
+    --color-ink-soft: oklch(0.88 0.012 85);
+    --color-ink-muted: oklch(0.8 0.015 260);
+    --color-ink-faint: oklch(0.74 0.02 260);
+    --color-rule: oklch(0.3 0.035 264);
+    --color-rule-strong: oklch(0.42 0.04 264);
+    --color-accent: oklch(0.75 0.14 18);
+    --color-accent-hover: oklch(0.82 0.11 18);
+    --color-accent-wash: oklch(0.27 0.06 18);
     --color-verify: oklch(0.77 0.11 250);
     --color-verify-wash: oklch(0.24 0.04 255);
     --color-model: oklch(0.83 0.13 75);
@@ -237,12 +239,22 @@
    text on the site to read. 12px, medium weight, light tracking. */
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.4;
   font-weight: 550;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--color-ink-muted);
+}
+
+/* Display type: the name and the section headlines. Bricolage's optical-size
+   axis pulls the counters tight at this size; the width axis narrows it so a
+   long surname still fits one line on a phone. */
+@utility display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-variation-settings: 'opsz' 96, 'wdth' 88;
+  letter-spacing: -0.028em;
+  line-height: 0.92;
 }
 
 @utility page-x {
@@ -382,6 +394,69 @@
   }
 }
 
+/* ── After hours ────────────────────────────────────────────────────────────
+   Every photograph on the site was taken at night: navy suit, red tie, sodium
+   light on wet asphalt. `.night` scopes the dark palette to one subtree, so
+   the hero and the closing band stay night-time whatever theme the reader
+   chose, and the header picks it up while it floats over the hero. */
+@layer components {
+  .night {
+    --color-paper: oklch(0.175 0.035 264);
+    --color-surface: oklch(0.215 0.04 264);
+    --color-sunken: oklch(0.15 0.03 264);
+    --color-ink: oklch(0.97 0.008 85);
+    --color-ink-soft: oklch(0.88 0.012 85);
+    --color-ink-muted: oklch(0.8 0.015 260);
+    --color-ink-faint: oklch(0.74 0.02 260);
+    --color-rule: oklch(0.34 0.035 264);
+    --color-rule-strong: oklch(0.46 0.04 264);
+    --color-accent: oklch(0.75 0.14 18);
+    --color-accent-hover: oklch(0.82 0.11 18);
+    --color-accent-wash: oklch(0.27 0.06 18);
+    color-scheme: dark;
+    color: var(--color-ink);
+  }
+
+  /* The one orchestrated moment: the photograph comes up out of the dark
+     like headlights warming, and the name rises behind a mask. */
+  .hero-photo {
+    animation: hero-develop 2.2s var(--ease-out-quint) both;
+  }
+  @keyframes hero-develop {
+    from { transform: scale(1.07); filter: brightness(0.25) saturate(0.6); }
+    to { transform: scale(1); filter: none; }
+  }
+  .rise-mask { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .rise {
+    display: block;
+    animation: rise 1.1s var(--ease-out-quint) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes rise {
+    from { transform: translateY(105%); }
+    to { transform: none; }
+  }
+  .fade-in {
+    animation: fade-in 1s var(--ease-out-quint) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Pinned portrait in the about strip: frames cross-dissolve as chapters
+     pass the middle of the viewport. */
+  .chapter-photo {
+    opacity: 0;
+    transform: scale(1.04);
+    transition:
+      opacity 1.1s var(--ease-out-quint),
+      transform 1.6s var(--ease-out-quint);
+  }
+  .chapter-photo[data-active='true'] { opacity: 1; transform: none; }
+}
+
 /* ── Scroll reveal ──────────────────────────────────────────────────────────
    Gated on `.js`, which the boot script adds before first paint. Without
    JavaScript — or before hydration, or if hydration never lands — nothing is
@@ -504,7 +579,7 @@
     transition-duration: 0.01ms !important;
   }
   .js [data-reveal] { opacity: 1 !important; transform: none !important; }
-  .hero-glow, .live-dot::after { animation: none !important; }
+  .hero-glow, .live-dot::after, .hero-photo, .rise, .fade-in { animation: none !important; }
 }
 
 /* ── Print — a recruiter who prints the page should get something usable ── */

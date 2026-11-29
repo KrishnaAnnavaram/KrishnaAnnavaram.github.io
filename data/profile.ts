@@ -48,7 +48,7 @@ export const profile = {
   availability: 'Open to Generative AI, Agentic AI, and Applied AI Engineering roles',
 
   /** One paragraph. The thing a hiring manager reads before deciding to scroll. */
-  intro: `I'm a Generative AI Engineer at Virtusa. I build agentic harnesses for work that cannot afford to be wrong quietly: legacy reverse engineering, Spring Boot migration and vulnerability remediation. Each one follows the same pattern. Deterministic analysis comes first, governed model reasoning second, everything is traceable, and a person approves before anything ships. I have five years in machine learning and NLP, the last two on production LLM systems in enterprise modernisation, financial risk and healthcare.`,
+  intro: `I'm a Generative AI Engineer at JPMC. I led the build and AWS deployment of a GenAI fraud-detection platform that cut false-positive alerts by about 87%, and I'm building agentic harnesses for work that cannot afford to be wrong quietly: legacy reverse engineering, Spring Boot migration, market risk and vulnerability remediation. Each one follows the same pattern. Deterministic analysis comes first, governed model reasoning second, everything is traceable, and a person approves before anything ships. I have five years in machine learning and NLP, the last two on production LLM systems in financial services, enterprise modernisation and healthcare.`,
 
   /** The argument for hiring him, in his own frame. */
   positioning: `Most AI work fails at the engineering layer, not the model layer. A capable model behind a weak pipeline is still a demo: it drifts, it can't be evaluated, and nobody can tell you why it answered the way it did.
@@ -140,7 +140,7 @@ It is less exciting than a leaderboard score, and it is the difference between s
    */
   socials: {
     email: 'annavaramkrishna@gmail.com',
-    linkedin: 'https://www.linkedin.com/in/krishna-annavaram/',
+    linkedin: 'https://www.linkedin.com/in/annavaramkrishna/',
     github: 'https://github.com/KrishnaAnnavaram',
   },
 
