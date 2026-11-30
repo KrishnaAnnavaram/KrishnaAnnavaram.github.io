@@ -1,7 +1,7 @@
 {
   "$schema": "https://krishnaannavaram.github.io/schemas/github-snapshot.json",
   "user": "KrishnaAnnavaram",
-  "syncedAt": "2026-11-29T15:39:26.405Z",
+  "syncedAt": "2026-11-30T19:24:07.707Z",
   "repoCount": 93,
   "skippedPrivate": [],
   "repos": [
@@ -22,7 +22,7 @@
       "openIssues": 0,
       "sizeKb": 97687,
       "createdAt": "2026-02-23T02:27:00Z",
-      "pushedAt": "2026-11-29T08:24:27Z",
+      "pushedAt": "2026-11-29T15:39:27Z",
       "languages": [
         {
           "name": "TypeScript",
@@ -47,10 +47,10 @@
       ],
       "primaryLanguage": "TypeScript",
       "lastCommit": {
-        "sha": "3116c1b",
-        "message": "Redesign the site around the night photographs; update résumé to JPMC",
-        "date": "2026-11-29T08:24:07Z",
-        "url": "https://github.com/KrishnaAnnavaram/KrishnaAnnavaram.github.io/commit/3116c1b67a5f492385949d8e5206ad27d0edc6da"
+        "sha": "6f4997e",
+        "message": "chore: sync GitHub project metadata [skip ci]",
+        "date": "2026-11-29T15:39:27Z",
+        "url": "https://github.com/KrishnaAnnavaram/KrishnaAnnavaram.github.io/commit/6f4997e0b9605dcf4c39285962c6abc335345e16"
       },
       "readmeLead": "",
       "readmeText": "",
