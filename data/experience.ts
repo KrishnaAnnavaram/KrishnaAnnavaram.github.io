@@ -147,6 +147,36 @@ export const experience: Role[] = [
     stack: ['Python', 'FAISS', 'PostgreSQL', 'Redis', 'LangGraph', 'Sentence Transformers', 'Azure', 'RAG'],
   },
   {
+    id: 'sun-pharma',
+    company: 'Sun Pharma (via CreativeSense Pvt Ltd)',
+    title: 'AI Engineer',
+    employment: 'Full-time',
+    start: '2022-11',
+    end: '2023-12',
+    location: 'India',
+    summary:
+      'Built the production clinical NLP pipeline that turns high-volume unstructured pharmaceutical documents into structured drug, dosage, indication and adverse-event records.',
+    highlights: [
+      {
+        text: 'Deployed a production BioBERT NER pipeline on GCP that processes thousands of daily pharma documents, extracting drug names, dosages, adverse events and indications into structured BigQuery records',
+        metric: '60% of manual data entry eliminated',
+      },
+      {
+        text: 'Rebuilt the preprocessing stack with Hugging Face Transformers, medical tokenisation, negation detection and domain normalisation',
+        metric: '38% better clinical NLP model accuracy',
+      },
+      {
+        text: 'Scaled BioBERT and ClinicalBERT training and batch inference on Vertex AI with versioned, reproducible pipelines',
+        metric: '45% more efficient model delivery',
+      },
+      {
+        text: 'Re-architected streaming ETL with GCP Dataflow into BigQuery for near-real-time access to structured records',
+        metric: '50% lower analytics reporting latency',
+      },
+    ],
+    stack: ['Python', 'BioBERT', 'ClinicalBERT', 'Hugging Face Transformers', 'Vertex AI', 'Dataflow', 'BigQuery', 'Google Cloud'],
+  },
+  {
     id: 'cognizant',
     company: 'Cognizant Technology Solutions',
     title: 'Programmer Analyst: Machine Learning',

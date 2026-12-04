@@ -34,7 +34,8 @@ export default function AboutPage() {
               <p>
                 Before the US I worked in India: first at Lemoius building the NLP and ranking
                 layer of a hiring marketplace, then at Cognizant on production ML pipelines for a US
-                medical-device sales organisation. I came to the University of North Texas for a master’s in Data Science,
+                medical-device sales organisation, and then at Sun Pharma on clinical NLP that turned
+                pharmaceutical documents into structured drug and adverse-event records. I came to the University of North Texas for a master’s in Data Science,
                 and spent a year there as a teaching assistant: supporting graduate coursework,
                 mentoring project teams, and building a retrieval system that answered students’
                 research questions without inventing citations.
