@@ -149,29 +149,29 @@ export const experience: Role[] = [
   {
     id: 'sun-pharma',
     company: 'Sun Pharma (via CreativeSense Pvt Ltd)',
-    title: 'AI Engineer',
+    title: 'Data Scientist',
     employment: 'Full-time',
     start: '2022-11',
     end: '2023-12',
     location: 'India',
     summary:
-      'Built the production clinical NLP pipeline that turns high-volume unstructured pharmaceutical documents into structured drug, dosage, indication and adverse-event records.',
+      'Developed and evaluated clinical NLP models that turn unstructured pharmaceutical documents into structured drug, dosage, indication and adverse-event data.',
     highlights: [
       {
-        text: 'Deployed a production BioBERT NER pipeline on GCP that processes thousands of daily pharma documents, extracting drug names, dosages, adverse events and indications into structured BigQuery records',
-        metric: '60% of manual data entry eliminated',
+        text: 'Developed and evaluated BioBERT-based Named Entity Recognition (NER) models to extract drug names, dosages, adverse events and indications from pharmaceutical documents',
+        metric: '60% less manual data entry',
       },
       {
-        text: 'Rebuilt the preprocessing stack with Hugging Face Transformers, medical tokenisation, negation detection and domain normalisation',
+        text: 'Domain-specific text preprocessing, medical tokenisation, negation detection and normalisation using Hugging Face Transformers',
         metric: '38% better clinical NLP model accuracy',
       },
       {
-        text: 'Scaled BioBERT and ClinicalBERT training and batch inference on Vertex AI with versioned, reproducible pipelines',
+        text: 'Model experimentation, fine-tuning and performance evaluation of BioBERT and ClinicalBERT on Google Cloud Vertex AI',
         metric: '45% more efficient model delivery',
       },
       {
-        text: 'Re-architected streaming ETL with GCP Dataflow into BigQuery for near-real-time access to structured records',
-        metric: '50% lower analytics reporting latency',
+        text: 'Developed scalable pharmaceutical data processing and analytics pipelines with GCP Dataflow and BigQuery, enabling timely access to structured pharmaceutical data',
+        metric: '50% lower reporting latency',
       },
     ],
     stack: ['Python', 'BioBERT', 'ClinicalBERT', 'Hugging Face Transformers', 'Vertex AI', 'Dataflow', 'BigQuery', 'Google Cloud'],
