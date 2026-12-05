@@ -1,7 +1,7 @@
 {
   "$schema": "https://krishnaannavaram.github.io/schemas/github-snapshot.json",
   "user": "KrishnaAnnavaram",
-  "syncedAt": "2026-12-04T14:57:52.170Z",
+  "syncedAt": "2026-12-05T15:43:35.137Z",
   "repoCount": 93,
   "skippedPrivate": [],
   "repos": [
@@ -22,7 +22,7 @@
       "openIssues": 0,
       "sizeKb": 97709,
       "createdAt": "2026-02-23T02:27:00Z",
-      "pushedAt": "2026-12-04T05:21:23Z",
+      "pushedAt": "2026-12-04T14:57:54Z",
       "languages": [
         {
           "name": "TypeScript",
@@ -47,10 +47,10 @@
       ],
       "primaryLanguage": "TypeScript",
       "lastCommit": {
-        "sha": "1c4ae1c",
-        "message": "Add Sun Pharma AI Engineer role (Nov 2022 - Dec 2023) and update resume",
-        "date": "2026-12-04T05:21:01Z",
-        "url": "https://github.com/KrishnaAnnavaram/KrishnaAnnavaram.github.io/commit/1c4ae1c90f1dc9120035849a5adddfd72919a442"
+        "sha": "ab8d370",
+        "message": "chore: sync GitHub project metadata [skip ci]",
+        "date": "2026-12-04T14:57:53Z",
+        "url": "https://github.com/KrishnaAnnavaram/KrishnaAnnavaram.github.io/commit/ab8d3704c8e5243bead3f00a91702d44d3412037"
       },
       "readmeLead": "",
       "readmeText": "",
