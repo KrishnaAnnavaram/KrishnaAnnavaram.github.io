@@ -1,10 +1,61 @@
 {
   "$schema": "https://krishnaannavaram.github.io/schemas/github-snapshot.json",
   "user": "KrishnaAnnavaram",
-  "syncedAt": "2026-12-06T15:45:31.452Z",
+  "syncedAt": "2026-12-07T19:46:54.247Z",
   "repoCount": 93,
   "skippedPrivate": [],
   "repos": [
+    {
+      "name": "KrishnaAnnavaram.github.io",
+      "fullName": "KrishnaAnnavaram/KrishnaAnnavaram.github.io",
+      "url": "https://github.com/KrishnaAnnavaram/KrishnaAnnavaram.github.io",
+      "homepage": null,
+      "description": "Professional portfolio - Gen AI Engineer & AI Specialist",
+      "private": false,
+      "archived": false,
+      "fork": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "sizeKb": 97977,
+      "createdAt": "2026-02-23T02:27:00Z",
+      "pushedAt": "2026-12-06T15:45:33Z",
+      "languages": [
+        {
+          "name": "TypeScript",
+          "bytes": 438780,
+          "share": 87.1
+        },
+        {
+          "name": "CSS",
+          "bytes": 22442,
+          "share": 4.5
+        },
+        {
+          "name": "MDX",
+          "bytes": 22289,
+          "share": 4.4
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 19971,
+          "share": 4
+        }
+      ],
+      "primaryLanguage": "TypeScript",
+      "lastCommit": {
+        "sha": "7cca784",
+        "message": "chore: sync GitHub project metadata [skip ci]",
+        "date": "2026-12-06T15:45:32Z",
+        "url": "https://github.com/KrishnaAnnavaram/KrishnaAnnavaram.github.io/commit/7cca78484381d931372fefedd9d05a4c415b88e8"
+      },
+      "readmeLead": "",
+      "readmeText": "",
+      "mermaid": []
+    },
     {
       "name": "MARS",
       "fullName": "KrishnaAnnavaram/MARS",
@@ -74,57 +125,6 @@
         "flowchart LR\n    RT[\"AI runtime<br/>(Copilot Chat / Claude Code)\"] -->|\"loads\"| AG[\"Agent<br/>NN_name.agent.md\"]\n    AG -->|\"reads SKILL.md,<br/>runs\"| SC[\"Skill scripts<br/>(deterministic)\"]\n    SC -->|\"facts\"| F[/\"facts.json / facts.md<br/>(briefing)\"/]\n    F --> AG\n    AG -->|\"judgement,<br/>schema-checked\"| J[/\"analysis / verdict /<br/>strategy .json\"/]\n    J --> SC\n    SC -->|\"render\"| R[/\"docs/agent_output/<br/>report.md\"/]",
         "flowchart TB\n    subgraph REPO[\"Repository\"]\n      APP[\"Application under analysis<br/>(Spring Boot microservices)\"]\n      REG[\"docs/agent_output/00-issues/<br/>issue-register.xlsx\"]\n      OUT[\"docs/agent_output/01…07<br/>stage reports (committed)\"]\n      H[\"Harness<br/>.github/ (canonical) · .claude/ (mirror)<br/>agents · skills · pipeline contract · lint\"]\n      PC[\".pipeline-context/<br/>facts + agent JSON (gitignored)\"]\n      MC[\"mission-control/ + telemetry ledger<br/>(observability)\"]\n    end\n    LLM[\"AI runtime\"]\n    NEO[(\"Neo4j knowledge graph<br/>(optional)\")]\n    MVN[\"Maven + JDKs<br/>(builds, tests)\"]\n    OR[\"OpenRewrite<br/>(04d, open-source recipes by default)\"]\n\n    LLM -->|\"follows agents,<br/>runs scripts, writes JSON\"| H\n    APP --> H\n    REG --> H\n    H --> PC\n    H --> OUT\n    H <--> NEO\n    H --> MVN\n    H --> OR\n    OUT --> MC"
       ]
-    },
-    {
-      "name": "KrishnaAnnavaram.github.io",
-      "fullName": "KrishnaAnnavaram/KrishnaAnnavaram.github.io",
-      "url": "https://github.com/KrishnaAnnavaram/KrishnaAnnavaram.github.io",
-      "homepage": null,
-      "description": "Professional portfolio - Gen AI Engineer & AI Specialist",
-      "private": false,
-      "archived": false,
-      "fork": false,
-      "defaultBranch": "main",
-      "license": "MIT",
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "openIssues": 0,
-      "sizeKb": 97977,
-      "createdAt": "2026-02-23T02:27:00Z",
-      "pushedAt": "2026-12-05T23:56:49Z",
-      "languages": [
-        {
-          "name": "TypeScript",
-          "bytes": 438780,
-          "share": 87.1
-        },
-        {
-          "name": "CSS",
-          "bytes": 22442,
-          "share": 4.5
-        },
-        {
-          "name": "MDX",
-          "bytes": 22289,
-          "share": 4.4
-        },
-        {
-          "name": "JavaScript",
-          "bytes": 19971,
-          "share": 4
-        }
-      ],
-      "primaryLanguage": "TypeScript",
-      "lastCommit": {
-        "sha": "982d367",
-        "message": "Sun Pharma: retitle to Data Scientist and update highlights and resume PDF",
-        "date": "2026-12-05T23:51:37Z",
-        "url": "https://github.com/KrishnaAnnavaram/KrishnaAnnavaram.github.io/commit/982d3679adebb7a594104cbcc5139d0233f1844d"
-      },
-      "readmeLead": "",
-      "readmeText": "",
-      "mermaid": []
     },
     {
       "name": "statute",
