@@ -1,7 +1,7 @@
 {
   "$schema": "https://krishnaannavaram.github.io/schemas/github-snapshot.json",
   "user": "KrishnaAnnavaram",
-  "syncedAt": "2026-12-25T13:57:25.546Z",
+  "syncedAt": "2026-12-26T13:17:04.603Z",
   "repoCount": 93,
   "skippedPrivate": [],
   "repos": [
@@ -20,9 +20,9 @@
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
-      "sizeKb": 98115,
+      "sizeKb": 98117,
       "createdAt": "2026-02-23T02:27:00Z",
-      "pushedAt": "2026-12-24T14:00:16Z",
+      "pushedAt": "2026-12-25T13:57:27Z",
       "languages": [
         {
           "name": "TypeScript",
@@ -47,10 +47,10 @@
       ],
       "primaryLanguage": "TypeScript",
       "lastCommit": {
-        "sha": "17f1d8c",
+        "sha": "a57976d",
         "message": "chore: sync GitHub project metadata [skip ci]",
-        "date": "2026-12-24T14:00:15Z",
-        "url": "https://github.com/KrishnaAnnavaram/KrishnaAnnavaram.github.io/commit/17f1d8c61d3b1f18988ff49e795f6cdbb9ca6323"
+        "date": "2026-12-25T13:57:26Z",
+        "url": "https://github.com/KrishnaAnnavaram/KrishnaAnnavaram.github.io/commit/a57976dbcadda1b192f72bdde11b8d45880244f1"
       },
       "readmeLead": "",
       "readmeText": "",
