@@ -16,7 +16,6 @@ import { fileURLToPath } from 'node:url'
 import matter from 'gray-matter'
 
 import { profile } from '../data/profile'
-import { stories } from '../data/stories'
 import { experience, formatRoleDate } from '../data/experience'
 import { caseStudies } from '../data/work'
 import { projects, DOMAINS } from '../data/projects'
@@ -101,16 +100,6 @@ add({
   keywords: ['contact', 'email', 'reach', 'hire', 'hiring', 'resume', 'cv', 'download', 'linkedin', 'github', 'get in touch'],
   boost: 1.9,
 })
-
-for (const story of stories) {
-  add({
-    heading: story.title,
-    text: `${story.line} ${story.steps.map((s) => s.line).join(' ')}`,
-    source: { title: story.title, href: `/stories/${story.slug}/`, kind: 'profile' },
-    keywords: ['what he does', story.scene],
-    boost: 1.0,
-  })
-}
 
 /* ── Experience ──────────────────────────────────────────────────────────── */
 

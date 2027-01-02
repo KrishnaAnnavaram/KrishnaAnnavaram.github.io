@@ -77,17 +77,6 @@
   /* Sodium streetlight. Decorative light only, never text. */
   --color-amber: oklch(0.8 0.14 72);
 
-  /* Picture colours. Marigold is the one loud colour on the site; the four
-     tones carry the stories, and each clears 4.5:1 with white. They do not
-     change with the theme. */
-  --color-marigold: #f9b52b;
-  --color-marigold-deep: #c77d00;
-  --color-navy: #14213d;
-  --color-teal: #0e5a6b;
-  --color-leaf: #1f6b45;
-  --color-brick: #a83a26;
-  --color-plum: #5c2a5e;
-
   --color-verify: oklch(0.5 0.14 255);
   --color-verify-wash: oklch(0.955 0.02 255);
   --color-model: oklch(0.52 0.12 60);
@@ -403,58 +392,6 @@
     .photo-stack:hover > :nth-child(1) { transform: rotate(-7deg) translateX(-16%); }
     .photo-stack:hover > :nth-child(3) { transform: rotate(7deg) translateX(16%); }
   }
-}
-
-/* ── Prints on a marigold table ─────────────────────────────────────────── */
-@layer components {
-  .sunny {
-    --color-paper: #f9b52b;
-    --color-surface: #ffd273;
-    --color-sunken: #ffc651;
-    --color-ink: #14213d;
-    --color-ink-soft: #1f2c4a;
-    --color-ink-muted: #26324f;
-    --color-ink-faint: #2e3955;
-    --color-rule: #d99410;
-    --color-rule-strong: #14213d;
-    --color-accent: #8a1f14;
-    --color-accent-hover: #6d160d;
-    color-scheme: light;
-    color: var(--color-ink);
-  }
-  .tone-brick { background: var(--color-brick); }
-  .tone-teal { background: var(--color-teal); }
-  .tone-leaf { background: var(--color-leaf); }
-  .tone-plum { background: var(--color-plum); }
-
-  .print {
-    position: absolute;
-    display: block;
-    padding: 2.2% 2.2% 0;
-    background: #fff;
-    border-radius: 3px;
-    box-shadow: 0 2px 3px rgb(90 50 0 / 0.3), 0 14px 28px -8px rgb(90 50 0 / 0.45);
-    rotate: var(--r);
-    user-select: none;
-    transition: scale 0.25s var(--ease-out-quint), rotate 0.25s var(--ease-out-quint), box-shadow 0.25s;
-    animation: print-drop 0.7s var(--ease-out-quint) var(--d) backwards;
-  }
-  .print:focus-visible { outline: 4px solid var(--color-navy); z-index: 99 !important; }
-  .print-label {
-    display: block;
-    padding-block: 0.5em 0.6em;
-    text-align: center;
-    font-weight: 650;
-    font-size: clamp(0.8125rem, 1.5vw, 1.125rem);
-    line-height: 1.2;
-    color: var(--color-navy);
-  }
-  @media (hover: hover) {
-    .print { cursor: grab; }
-    .print:hover { scale: 1.05; rotate: 0deg; }
-  }
-  .print.is-held { cursor: grabbing; scale: 1.08; box-shadow: 0 30px 50px -12px rgb(90 50 0 / 0.6); }
-  @keyframes print-drop { from { transform: translateY(-36px) scale(1.12); } }
 }
 
 /* ── After hours ────────────────────────────────────────────────────────────

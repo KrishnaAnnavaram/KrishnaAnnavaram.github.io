@@ -16,9 +16,6 @@ import { navItems } from '../../data/nav'
 
 const ROUTES = [
   '/',
-  '/stories/',
-  '/stories/fraud/',
-  '/stories/teaching/',
   '/projects/',
   '/projects/smcp-gateway/',
   '/projects/bootshift/',

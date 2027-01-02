@@ -1,4 +1,3 @@
-import { stories } from '../../data/stories'
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -84,7 +83,6 @@ describe('grounding', () => {
       '/writing/',
       '/contact/',
       '/work/',
-      ...stories.map((s) => `/stories/${s.slug}/`),
     ])
     for (const chunk of index.chunks) {
       const { href, external } = chunk.source
