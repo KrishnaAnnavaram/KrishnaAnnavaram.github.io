@@ -50,7 +50,7 @@ test('a visitor can tell what he does without scrolling', async ({ page }) => {
   await expect(main.getByText(/Denton/).filter({ visible: true }).first()).toBeVisible()
 
   // The three routes out of the hero.
-  await expect(page.getByRole('link', { name: /see the systems/i })).toBeVisible()
+  await expect(page.getByRole('link', { name: /see what i do/i })).toBeVisible()
   await expect(page.getByRole('link', { name: /résumé/i }).first()).toBeVisible()
   await expect(page.getByRole('button', { name: /ask the site/i }).first()).toBeVisible()
 })
@@ -63,6 +63,69 @@ test('the page never scrolls sideways', async ({ page }) => {
     )
     expect(overflow, `${path} scrolls horizontally by ${overflow}px`).toBeLessThanOrEqual(1)
   }
+})
+
+/* ── The playful parts ──────────────────────────────────────────────────── */
+
+test('a priority opens its own page and the picture steps through', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: /quieting false fraud alarms/i }).click()
+  await expect(page).toHaveURL(/\/stories\/fraud\//)
+  await ready(page)
+  await page.getByRole('button', { name: 'Next step' }).click()
+  await expect(page.getByRole('button', { name: /simple checks go first/i })).toHaveAttribute('aria-current', 'step')
+})
+
+test('the fraud game can be played to a perfect score', async ({ page }) => {
+  await page.goto('/')
+  await ready(page)
+  await page.getByRole('button', { name: 'Start' }).click()
+  for (const fraud of [false, true, false, true, false, false]) {
+    await page.getByRole('button', { name: fraud ? 'Stop it' : 'Looks fine' }).click()
+    await page.getByRole('button', { name: /next payment|see my score/i }).click()
+  }
+  await expect(page.getByText('6/6')).toBeVisible()
+})
+
+test('a photo print can be dragged without following its link, and clicked to follow it', async ({ page }) => {
+  test.skip(isMobile(page), 'prints are plain links on touch')
+  await page.goto('/')
+  await ready(page)
+  const print = page.getByRole('navigation', { name: 'Photo shortcuts' }).getByRole('link', { name: /say hello/i })
+  await page.waitForTimeout(1200) // the drop-in animation moves the box
+  const before = (await print.boundingBox())!
+  const x = before.x + before.width / 2
+  const y = before.y + before.height / 2
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + 60, y + 40, { steps: 6 })
+  await page.mouse.up()
+  await expect(page).toHaveURL(/\/$/)
+  await expect.poll(async () => (await print.boundingBox())!.x).toBeGreaterThan(before.x + 30)
+  await print.click()
+  await expect(page).toHaveURL(/\/contact\//)
+})
+
+test('a journey stop shows its own line', async ({ page }) => {
+  await page.goto('/experience/')
+  await ready(page)
+  await page.getByRole('button', { name: /2021, Cognizant/ }).click()
+  await expect(page.getByText(/replaced spreadsheets/)).toBeVisible()
+})
+
+test('a photo opens large and closes on Escape', async ({ page }) => {
+  await page.goto('/about/')
+  await ready(page)
+  await page.getByRole('button', { name: 'Enlarge: Austin' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Austin' })
+  await expect(dialog).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+})
+
+test('Instagram is linked from the home page', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('link', { name: 'Instagram', exact: true }).first()).toHaveAttribute('href', 'https://www.instagram.com/krishannavaram/')
 })
 
 /* ── 2-3. Finding work ──────────────────────────────────────────────────── */

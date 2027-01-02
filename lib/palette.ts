@@ -1,7 +1,8 @@
 import type { PaletteItem } from '@/components/layout/CommandPalette'
-import { navItems } from '@/data/nav'
+import { navItems, writingLink } from '@/data/nav'
 import { caseStudies } from '@/data/work'
 import { visibleProjects } from '@/data/projects'
+import { stories } from '@/data/stories'
 import { experience } from '@/data/experience'
 import { archive } from '@/data/archive'
 import { getPostMeta } from '@/lib/writing'
@@ -12,7 +13,8 @@ import { getPostMeta } from '@/lib/writing'
  */
 export function buildPaletteIndex(): PaletteItem[] {
   return [
-    ...navItems.map((n) => ({ href: n.href, label: n.label, group: 'Page', hint: n.hint })),
+    ...[...navItems, writingLink].map((n) => ({ href: n.href, label: n.label, group: 'Page', hint: n.hint })),
+    ...stories.map((s) => ({ href: `/stories/${s.slug}/`, label: s.title, group: 'Story', hint: s.line })),
     ...visibleProjects.map((p) => ({
       href: p.problem ? `/projects/${p.slug}/` : '/projects/',
       label: p.name,

@@ -6,18 +6,16 @@ export interface NavItem {
 }
 
 /**
- * Six flat items, no dropdowns. Every benchmark portfolio studied for
- * docs/PORTFOLIO_RESEARCH.md uses four to six; none uses a nested menu.
- *
- * "Projects" leads because the repository-backed systems are the strongest
- * evidence on the site. It is one surface covering both the open-source
- * systems and the employment case studies, which continue to live under
- * /work/ so no published URL moves.
+ * Plain words, in the order a first-time visitor cares about. Projects is the
+ * technical surface; Writing is linked from the footer and the palette so the
+ * bar stays at five.
  */
 export const navItems: NavItem[] = [
-  { href: '/projects/', label: 'Projects', hint: 'Systems built, with architecture and measured results' },
-  { href: '/experience/', label: 'Experience', hint: 'Roles, dates, and what each one involved' },
-  { href: '/writing/', label: 'Writing', hint: 'Essays on retrieval, evaluation, and production AI' },
-  { href: '/about/', label: 'About', hint: 'Background, principles, skills, and credentials' },
-  { href: '/contact/', label: 'Contact', hint: 'Email, LinkedIn, GitHub, and résumé' },
+  { href: '/stories/', label: 'What I do', hint: 'Four things, in pictures' },
+  { href: '/experience/', label: 'Journey', hint: 'From India to Texas' },
+  { href: '/about/', label: 'About me', hint: 'Photos and beliefs' },
+  { href: '/projects/', label: 'Projects', hint: 'The technical detail' },
+  { href: '/contact/', label: 'Contact', hint: 'Say hello' },
 ]
+
+export const writingLink: NavItem = { href: '/writing/', label: 'Writing', hint: 'Essays on building AI' }

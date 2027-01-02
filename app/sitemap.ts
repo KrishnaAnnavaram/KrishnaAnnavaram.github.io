@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { profile } from '@/data/profile'
+import { stories } from '@/data/stories'
 import { caseStudies } from '@/data/work'
 import { caseStudyProjects } from '@/data/projects'
 import { getPostMeta } from '@/lib/writing'
@@ -10,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = profile.siteUrl
   const now = new Date()
 
-  const routes = ['', '/projects', '/work', '/experience', '/writing', '/about', '/contact']
+  const routes = ['', '/stories', '/projects', '/work', '/experience', '/writing', '/about', '/contact']
 
   return [
     ...routes.map((route) => ({
@@ -18,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: route === '' ? 1 : route === '/projects' ? 0.9 : 0.8,
+    })),
+    ...stories.map((s) => ({
+      url: `${base}/stories/${s.slug}/`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
     })),
     ...caseStudyProjects.map((p) => ({
       url: `${base}/projects/${p.slug}/`,

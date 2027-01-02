@@ -1,23 +1,24 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { navItems } from '@/data/nav'
+import { navItems, writingLink } from '@/data/nav'
 import { profile } from '@/data/profile'
 
 const elsewhere = [
   { label: 'Email', href: `mailto:${profile.socials.email}`, external: true },
   { label: 'LinkedIn', href: profile.socials.linkedin, external: true },
+  { label: 'Instagram', href: profile.socials.instagram, external: true },
   { label: 'GitHub', href: profile.socials.github, external: true },
   { label: 'Résumé (PDF)', href: profile.resumeUrl, external: true },
 ]
 
 export function Footer() {
   return (
-    <footer className="rule-t mt-16">
+    <footer className="rule-t">
       <div className="page-x mx-auto max-w-page py-16">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           <div className="max-w-sm">
             <p className="font-serif text-2xl leading-tight text-ink">
-              Building LLM systems that survive contact with production.
+              AI does the busywork. People make the call.
             </p>
             <p className="mt-4 text-sm text-ink-muted">{profile.availability}</p>
             <Link
@@ -32,7 +33,7 @@ export function Footer() {
           <nav aria-label="Footer">
             <h2 className="eyebrow">Pages</h2>
             <ul className="mt-4 space-y-2.5">
-              {navItems.map((item) => (
+              {[...navItems, writingLink].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}

@@ -12,6 +12,9 @@ import AxeBuilder from '@axe-core/playwright'
 
 const ROUTES = [
   '/',
+  '/stories/',
+  '/stories/fraud/',
+  '/stories/teaching/',
   '/projects/',
   '/projects/smcp-gateway/',
   '/projects/bootshift/',
@@ -82,7 +85,7 @@ for (const [label, apply] of [
     test.setTimeout(90_000)
     await apply(page)
 
-    for (const route of ['/', '/projects/', '/projects/smcp-gateway/']) {
+    for (const route of ['/', '/stories/fraud/', '/experience/', '/about/', '/projects/', '/projects/smcp-gateway/']) {
       await page.goto(route)
 
       const scheme = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)

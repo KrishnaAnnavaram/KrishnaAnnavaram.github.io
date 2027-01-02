@@ -142,6 +142,7 @@ It is less exciting than a leaderboard score, and it is the difference between s
     email: 'annavaramkrishna@gmail.com',
     linkedin: 'https://www.linkedin.com/in/annavaramkrishna/',
     github: 'https://github.com/KrishnaAnnavaram',
+    instagram: 'https://www.instagram.com/krishannavaram/',
   },
 
   resumeUrl: '/resume/resume.pdf',

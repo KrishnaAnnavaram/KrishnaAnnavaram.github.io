@@ -29,7 +29,7 @@ const mono = JetBrains_Mono({
 })
 
 const description =
-  'Generative AI Engineer building evidence-first agentic harnesses for legacy modernisation and security remediation: MARS, BootShift, Statute. Currently at JPMC.'
+  'Krishna Annavaram builds AI that clears the busywork, shows its reasoning, and leaves the big decisions to people.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
